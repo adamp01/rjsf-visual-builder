@@ -1,11 +1,12 @@
 import type { FormField } from '@rjsf-builder/types';
+import { useFieldConfig } from '../../hooks/useFieldConfig';
 
 interface ArrayValidationProps {
   field: FormField;
-  onValidationUpdate: (key: string, value: unknown) => void;
 }
 
-export function ArrayValidation({ field, onValidationUpdate }: ArrayValidationProps) {
+export function ArrayValidation({ field }: ArrayValidationProps) {
+  const { updateValidation } = useFieldConfig(field);
   return (
     <section className="config-panel__section">
       <h4 className="config-panel__section-title">Array Validation</h4>
@@ -19,7 +20,7 @@ export function ArrayValidation({ field, onValidationUpdate }: ArrayValidationPr
           type="number"
           className="config-panel__input"
           value={field.validation?.minItems || ''}
-          onChange={(e) => onValidationUpdate('minItems', parseInt(e.target.value) || undefined)}
+          onChange={(e) => updateValidation('minItems', parseInt(e.target.value) || undefined)}
           min="0"
         />
       </div>
@@ -33,7 +34,7 @@ export function ArrayValidation({ field, onValidationUpdate }: ArrayValidationPr
           type="number"
           className="config-panel__input"
           value={field.validation?.maxItems || ''}
-          onChange={(e) => onValidationUpdate('maxItems', parseInt(e.target.value) || undefined)}
+          onChange={(e) => updateValidation('maxItems', parseInt(e.target.value) || undefined)}
           min="0"
         />
       </div>
@@ -44,7 +45,7 @@ export function ArrayValidation({ field, onValidationUpdate }: ArrayValidationPr
             type="checkbox"
             className="config-panel__checkbox"
             checked={field.validation?.uniqueItems || false}
-            onChange={(e) => onValidationUpdate('uniqueItems', e.target.checked)}
+            onChange={(e) => updateValidation('uniqueItems', e.target.checked)}
           />
           Unique items only
         </label>

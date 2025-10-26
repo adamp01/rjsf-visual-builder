@@ -1,11 +1,13 @@
 import type { FormField } from '@rjsf-builder/types';
+import { useFieldConfig } from '../hooks/useFieldConfig';
 
 interface DisplayOptionsProps {
   field: FormField;
-  onUpdate: (updates: Partial<FormField>) => void;
 }
 
-export function DisplayOptions({ field, onUpdate }: DisplayOptionsProps) {
+export function DisplayOptions({ field }: DisplayOptionsProps) {
+  const { updateFieldProperty } = useFieldConfig(field);
+
   const handleHideFieldChange = (checked: boolean) => {
     const newUiOptions = { ...field.uiOptions };
     if (checked) {
@@ -13,7 +15,7 @@ export function DisplayOptions({ field, onUpdate }: DisplayOptionsProps) {
     } else {
       delete newUiOptions['ui:widget'];
     }
-    onUpdate({ uiOptions: newUiOptions });
+    updateFieldProperty({ uiOptions: newUiOptions });
   };
 
   const handleHideLabelChange = (checked: boolean) => {
@@ -23,7 +25,7 @@ export function DisplayOptions({ field, onUpdate }: DisplayOptionsProps) {
     } else {
       delete newUiOptions['ui:title'];
     }
-    onUpdate({ uiOptions: newUiOptions });
+    updateFieldProperty({ uiOptions: newUiOptions });
   };
 
   return (

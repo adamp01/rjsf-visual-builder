@@ -1,11 +1,12 @@
 import type { FormField } from '@rjsf-builder/types';
+import { useFieldConfig } from '../../hooks/useFieldConfig';
 
 interface StringValidationProps {
   field: FormField;
-  onValidationUpdate: (key: string, value: unknown) => void;
 }
 
-export function StringValidation({ field, onValidationUpdate }: StringValidationProps) {
+export function StringValidation({ field }: StringValidationProps) {
+  const { updateValidation } = useFieldConfig(field);
   return (
     <section className="config-panel__section">
       <h4 className="config-panel__section-title">Validation</h4>
@@ -18,7 +19,7 @@ export function StringValidation({ field, onValidationUpdate }: StringValidation
           id="field-format"
           className="config-panel__input"
           value={field.validation?.format || ''}
-          onChange={(e) => onValidationUpdate('format', e.target.value || undefined)}
+          onChange={(e) => updateValidation('format', e.target.value || undefined)}
         >
           <option value="">None (plain text)</option>
           <option value="email">Email</option>
@@ -40,7 +41,7 @@ export function StringValidation({ field, onValidationUpdate }: StringValidation
           type="number"
           className="config-panel__input"
           value={field.validation?.minLength || ''}
-          onChange={(e) => onValidationUpdate('minLength', parseInt(e.target.value) || undefined)}
+          onChange={(e) => updateValidation('minLength', parseInt(e.target.value) || undefined)}
           min="0"
         />
       </div>
@@ -54,7 +55,7 @@ export function StringValidation({ field, onValidationUpdate }: StringValidation
           type="number"
           className="config-panel__input"
           value={field.validation?.maxLength || ''}
-          onChange={(e) => onValidationUpdate('maxLength', parseInt(e.target.value) || undefined)}
+          onChange={(e) => updateValidation('maxLength', parseInt(e.target.value) || undefined)}
           min="0"
         />
       </div>
@@ -68,7 +69,7 @@ export function StringValidation({ field, onValidationUpdate }: StringValidation
           type="text"
           className="config-panel__input"
           value={field.validation?.pattern || ''}
-          onChange={(e) => onValidationUpdate('pattern', e.target.value || undefined)}
+          onChange={(e) => updateValidation('pattern', e.target.value || undefined)}
           placeholder="^[A-Za-z]+$"
         />
       </div>

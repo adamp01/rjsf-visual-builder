@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
 import { useBuilderStore } from '@rjsf-builder/store/builder-store';
 import type { FormField } from '@rjsf-builder/types';
+import { useFieldConfig } from '../hooks/useFieldConfig';
 
 interface BasicPropertiesProps {
   field: FormField;
-  onUpdate: (updates: Partial<FormField>) => void;
 }
 
-export function BasicProperties({ field, onUpdate }: BasicPropertiesProps) {
+export function BasicProperties({ field }: BasicPropertiesProps) {
   const { fields } = useBuilderStore();
+  const { updateFieldProperty } = useFieldConfig(field);
   const [idError, setIdError] = useState<string | null>(null);
   const [localId, setLocalId] = useState(field.id);
 
@@ -34,7 +35,7 @@ export function BasicProperties({ field, onUpdate }: BasicPropertiesProps) {
 
     setIdError(null);
     if (sanitized !== field.id) {
-      onUpdate({ id: sanitized });
+      updateFieldProperty({ id: sanitized });
     }
   };
 
@@ -80,7 +81,7 @@ export function BasicProperties({ field, onUpdate }: BasicPropertiesProps) {
           type="text"
           className="config-panel__input"
           value={field.title}
-          onChange={(e) => onUpdate({ title: e.target.value })}
+          onChange={(e) => updateFieldProperty({ title: e.target.value })}
         />
       </div>
 
@@ -92,7 +93,7 @@ export function BasicProperties({ field, onUpdate }: BasicPropertiesProps) {
           id="field-description"
           className="config-panel__textarea"
           value={field.description || ''}
-          onChange={(e) => onUpdate({ description: e.target.value })}
+          onChange={(e) => updateFieldProperty({ description: e.target.value })}
           rows={2}
         />
       </div>
@@ -103,7 +104,7 @@ export function BasicProperties({ field, onUpdate }: BasicPropertiesProps) {
             type="checkbox"
             className="config-panel__checkbox"
             checked={field.required || false}
-            onChange={(e) => onUpdate({ required: e.target.checked })}
+            onChange={(e) => updateFieldProperty({ required: e.target.checked })}
           />
           Required field
         </label>

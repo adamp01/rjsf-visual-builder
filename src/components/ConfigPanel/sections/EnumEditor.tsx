@@ -1,19 +1,20 @@
 import { useState } from 'react';
 import type { FormField } from '@rjsf-builder/types';
+import { useFieldConfig } from '../hooks/useFieldConfig';
 
 interface EnumEditorProps {
   field: FormField;
-  onUpdate: (updates: Partial<FormField>) => void;
 }
 
-export function EnumEditor({ field, onUpdate }: EnumEditorProps) {
+export function EnumEditor({ field }: EnumEditorProps) {
+  const { updateFieldProperty } = useFieldConfig(field);
   const [newOption, setNewOption] = useState('');
   const enumValues = (field.validation?.enum as string[]) || [];
 
   const addOption = () => {
     if (newOption.trim()) {
       const newEnum = [...enumValues, newOption.trim()];
-      onUpdate({
+      updateFieldProperty({
         validation: {
           ...field.validation,
           enum: newEnum,
@@ -25,7 +26,7 @@ export function EnumEditor({ field, onUpdate }: EnumEditorProps) {
 
   const removeOption = (index: number) => {
     const newEnum = enumValues.filter((_, i) => i !== index);
-    onUpdate({
+    updateFieldProperty({
       validation: {
         ...field.validation,
         enum: newEnum,
@@ -36,7 +37,7 @@ export function EnumEditor({ field, onUpdate }: EnumEditorProps) {
   const updateOption = (index: number, value: string) => {
     const newEnum = [...enumValues];
     newEnum[index] = value;
-    onUpdate({
+    updateFieldProperty({
       validation: {
         ...field.validation,
         enum: newEnum,

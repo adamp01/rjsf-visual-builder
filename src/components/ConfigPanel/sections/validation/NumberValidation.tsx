@@ -1,11 +1,12 @@
 import type { FormField } from '@rjsf-builder/types';
+import { useFieldConfig } from '../../hooks/useFieldConfig';
 
 interface NumberValidationProps {
   field: FormField;
-  onValidationUpdate: (key: string, value: unknown) => void;
 }
 
-export function NumberValidation({ field, onValidationUpdate }: NumberValidationProps) {
+export function NumberValidation({ field }: NumberValidationProps) {
+  const { updateValidation } = useFieldConfig(field);
   return (
     <section className="config-panel__section">
       <h4 className="config-panel__section-title">Validation</h4>
@@ -20,7 +21,7 @@ export function NumberValidation({ field, onValidationUpdate }: NumberValidation
           className="config-panel__input"
           value={field.validation?.minimum ?? ''}
           onChange={(e) =>
-            onValidationUpdate('minimum', e.target.value ? parseFloat(e.target.value) : undefined)
+            updateValidation('minimum', e.target.value ? parseFloat(e.target.value) : undefined)
           }
         />
       </div>
@@ -35,7 +36,7 @@ export function NumberValidation({ field, onValidationUpdate }: NumberValidation
           className="config-panel__input"
           value={field.validation?.maximum ?? ''}
           onChange={(e) =>
-            onValidationUpdate('maximum', e.target.value ? parseFloat(e.target.value) : undefined)
+            updateValidation('maximum', e.target.value ? parseFloat(e.target.value) : undefined)
           }
         />
       </div>
@@ -50,10 +51,7 @@ export function NumberValidation({ field, onValidationUpdate }: NumberValidation
           className="config-panel__input"
           value={field.validation?.multipleOf ?? ''}
           onChange={(e) =>
-            onValidationUpdate(
-              'multipleOf',
-              e.target.value ? parseFloat(e.target.value) : undefined
-            )
+            updateValidation('multipleOf', e.target.value ? parseFloat(e.target.value) : undefined)
           }
           min="0"
         />
