@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useBuilderStore } from '@rjsf-builder/store/builder-store';
 import type { FormField } from '@rjsf-builder/types';
 import './ConfigPanel.css';
@@ -6,8 +6,17 @@ import './ConfigPanel.css';
 export function ConfigPanel() {
   const { fields, selectedFieldId, updateField, selectField } = useBuilderStore();
   const [idError, setIdError] = useState<string | null>(null);
+  const [localId, setLocalId] = useState<string>('');
 
   const selectedField = fields.find((f) => f.id === selectedFieldId);
+
+  // Sync local ID with selected field
+  useEffect(() => {
+    if (selectedField) {
+      setLocalId(selectedField.id);
+      setIdError(null);
+    }
+  }, [selectedFieldId, selectedField?.id]);
 
   if (!selectedField) {
     return (
@@ -30,6 +39,13 @@ export function ConfigPanel() {
   const handleIdChange = (newId: string) => {
     // Validate ID: alphanumeric, underscores, hyphens only
     const sanitized = newId.replace(/[^a-zA-Z0-9_-]/g, '');
+    setLocalId(sanitized);
+
+    // Don't validate empty strings while editing
+    if (!sanitized) {
+      setIdError('ID cannot be empty');
+      return;
+    }
 
     // Check for duplicates
     const isDuplicate = fields.some((f) => f.id === sanitized && f.id !== selectedField.id);
@@ -39,9 +55,18 @@ export function ConfigPanel() {
       return;
     }
 
-    if (sanitized && sanitized !== selectedField.id) {
-      setIdError(null);
+    // Valid ID - update the field
+    setIdError(null);
+    if (sanitized !== selectedField.id) {
       handleFieldUpdate({ id: sanitized });
+    }
+  };
+
+  const handleIdBlur = () => {
+    // On blur, if ID is empty, restore the original
+    if (!localId.trim()) {
+      setLocalId(selectedField.id);
+      setIdError(null);
     }
   };
 
@@ -76,8 +101,9 @@ export function ConfigPanel() {
               id="field-id"
               type="text"
               className={`config-panel__input ${idError ? 'config-panel__input--error' : ''}`}
-              value={selectedField.id}
+              value={localId}
               onChange={(e) => handleIdChange(e.target.value)}
+              onBlur={handleIdBlur}
               placeholder="field_name"
             />
             {idError ? (
@@ -188,9 +214,7 @@ export function ConfigPanel() {
                 id="field-format"
                 className="config-panel__input"
                 value={selectedField.validation?.format || ''}
-                onChange={(e) =>
-                  handleValidationUpdate('format', e.target.value || undefined)
-                }
+                onChange={(e) => handleValidationUpdate('format', e.target.value || undefined)}
               >
                 <option value="">None (plain text)</option>
                 <option value="email">Email</option>
@@ -200,9 +224,7 @@ export function ConfigPanel() {
                 <option value="date-time">Date & Time</option>
                 <option value="time">Time</option>
               </select>
-              <p className="config-panel__help">
-                Format determines the input type and validation
-              </p>
+              <p className="config-panel__help">Format determines the input type and validation</p>
             </div>
 
             <div className="config-panel__field">

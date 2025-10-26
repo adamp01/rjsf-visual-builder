@@ -42,7 +42,7 @@ export const useBuilderStore: () => BuilderStore = create<BuilderStore>()(
         if (fieldIndex !== -1) {
           const oldId = state.fields[fieldIndex].id;
           state.fields[fieldIndex] = { ...state.fields[fieldIndex], ...updates };
-          
+
           // If the ID changed and this field is selected, update the selectedFieldId
           if (updates.id && oldId === state.selectedFieldId) {
             state.selectedFieldId = updates.id;
