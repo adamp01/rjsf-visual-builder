@@ -23,7 +23,7 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
       type: 'string',
       title: 'Text Field',
     },
-    supportsValidation: ['minLength', 'maxLength', 'pattern'],
+    supportsValidation: ['minLength', 'maxLength', 'pattern', 'format'],
     supportsConditional: true,
   },
   {
@@ -41,26 +41,6 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
       },
     },
     supportsValidation: ['minLength', 'maxLength'],
-    supportsConditional: true,
-  },
-  {
-    type: 'string',
-    widget: 'email',
-    label: 'Email',
-    icon: '📧',
-    category: 'basic',
-    defaultProps: {
-      id: '',
-      type: 'string',
-      title: 'Email',
-      validation: {
-        format: 'email',
-      },
-      uiOptions: {
-        'ui:widget': 'email',
-      },
-    },
-    supportsValidation: ['pattern'],
     supportsConditional: true,
   },
   {
@@ -125,22 +105,6 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
     supportsConditional: true,
   },
   {
-    type: 'string',
-    widget: 'date',
-    label: 'Date Picker',
-    icon: '📅',
-    category: 'basic',
-    defaultProps: {
-      id: '',
-      type: 'string',
-      title: 'Date',
-      validation: {
-        format: 'date',
-      },
-    },
-    supportsConditional: true,
-  },
-  {
     type: 'array',
     label: 'Array Field',
     icon: '📑',
@@ -176,7 +140,6 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
       title: '',
       description: 'Add descriptive text here to guide users through your form.',
       uiOptions: {
-        'ui:widget': 'hidden',
         'ui:title': ' ',
       },
     },

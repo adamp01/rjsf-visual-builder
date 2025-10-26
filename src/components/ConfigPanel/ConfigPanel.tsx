@@ -181,6 +181,31 @@ export function ConfigPanel() {
             <h4 className="config-panel__section-title">Validation</h4>
 
             <div className="config-panel__field">
+              <label className="config-panel__label" htmlFor="field-format">
+                Format
+              </label>
+              <select
+                id="field-format"
+                className="config-panel__input"
+                value={selectedField.validation?.format || ''}
+                onChange={(e) =>
+                  handleValidationUpdate('format', e.target.value || undefined)
+                }
+              >
+                <option value="">None (plain text)</option>
+                <option value="email">Email</option>
+                <option value="uri">URI/URL</option>
+                <option value="data-url">Data URL (File Upload)</option>
+                <option value="date">Date</option>
+                <option value="date-time">Date & Time</option>
+                <option value="time">Time</option>
+              </select>
+              <p className="config-panel__help">
+                Format determines the input type and validation
+              </p>
+            </div>
+
+            <div className="config-panel__field">
               <label className="config-panel__label" htmlFor="field-minLength">
                 Min Length
               </label>
