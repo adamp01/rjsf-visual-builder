@@ -1,0 +1,73 @@
+.rjsf-builder {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  box-sizing: border-box;
+}
+
+.rjsf-builder *,
+.rjsf-builder *::before,
+.rjsf-builder *::after {
+  box-sizing: inherit;
+}
+
+.rjsf-builder__layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  height: 100%;
+  gap: 0;
+  overflow: hidden;
+}
+
+.rjsf-builder__palette {
+  background: #f9fafb;
+  border-right: 1px solid #e5e7eb;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.rjsf-builder__canvas {
+  background: #ffffff;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.rjsf-builder__config {
+  background: #f9fafb;
+  border-left: 1px solid #e5e7eb;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.rjsf-builder h3 {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 1024px) {
+  .rjsf-builder__layout {
+    grid-template-columns: 240px 1fr 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rjsf-builder__layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .rjsf-builder__palette,
+  .rjsf-builder__config {
+    border: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+}
