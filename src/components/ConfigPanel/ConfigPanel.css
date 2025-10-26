@@ -1,0 +1,320 @@
+.config-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.config-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.config-panel__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.config-panel__close {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #9ca3af;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.config-panel__close:hover {
+  color: #374151;
+  background: #f3f4f6;
+}
+
+.config-panel__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.config-panel__empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.config-panel__empty-text {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.config-panel__content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.config-panel__section {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.config-panel__section:last-child {
+  border-bottom: none;
+}
+
+.config-panel__section-title {
+  margin: 0 0 16px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.config-panel__field {
+  margin-bottom: 16px;
+}
+
+.config-panel__field:last-child {
+  margin-bottom: 0;
+}
+
+.config-panel__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.config-panel__input,
+.config-panel__textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.config-panel__input:focus,
+.config-panel__textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.config-panel__input:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.config-panel__textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.config-panel__checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+  user-select: none;
+}
+
+.config-panel__checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.config-panel__help {
+  margin: 4px 0 0 0;
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.config-panel__error {
+  margin: 4px 0 0 0;
+  font-size: 11px;
+  color: #ef4444;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.config-panel__input--error {
+  border-color: #ef4444;
+}
+
+.config-panel__input--error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Schema Output */
+.schema-output {
+  margin-top: 24px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 24px;
+}
+
+.schema-output__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.schema-output__tabs {
+  display: flex;
+  gap: 4px;
+  background: #f3f4f6;
+  padding: 2px;
+  border-radius: 6px;
+}
+
+.schema-output__tab {
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.schema-output__tab:hover {
+  color: #374151;
+}
+
+.schema-output__tab--active {
+  color: #111827;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.schema-output__copy {
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #3b82f6;
+  background: transparent;
+  border: 1px solid #3b82f6;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.schema-output__copy:hover {
+  background: #eff6ff;
+}
+
+.schema-output__content {
+  margin: 0;
+  padding: 12px;
+  font-size: 11px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  line-height: 1.5;
+  color: #111827;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  overflow-x: auto;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.schema-output__content code {
+  font-family: inherit;
+}
+
+/* Enum Editor */
+.enum-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.enum-editor__item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.enum-editor__item .config-panel__input {
+  flex: 1;
+}
+
+.enum-editor__remove {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #9ca3af;
+  background: transparent;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.enum-editor__remove:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.enum-editor__add {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.enum-editor__add .config-panel__input {
+  flex: 1;
+}
+
+.enum-editor__add-button {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  background: #3b82f6;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.enum-editor__add-button:hover {
+  background: #2563eb;
+}

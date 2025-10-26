@@ -19,6 +19,7 @@
 .rjsf-builder__layout {
   display: grid;
   grid-template-columns: 280px 1fr 320px;
+  grid-template-rows: 1fr auto;
   height: 100%;
   gap: 0;
   overflow: hidden;
@@ -42,6 +43,17 @@
   border-left: 1px solid #e5e7eb;
   padding: 16px;
   overflow-y: auto;
+}
+
+.rjsf-builder__schema-output {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow: hidden;
 }
 
 .rjsf-builder h3 {

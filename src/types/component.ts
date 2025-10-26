@@ -16,6 +16,7 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
     type: 'string',
     widget: 'text',
     label: 'Text Input',
+    icon: '✏️',
     category: 'basic',
     defaultProps: {
       id: '',
@@ -29,6 +30,7 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
     type: 'string',
     widget: 'textarea',
     label: 'Text Area',
+    icon: '📄',
     category: 'basic',
     defaultProps: {
       id: '',
@@ -45,6 +47,7 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
     type: 'string',
     widget: 'email',
     label: 'Email',
+    icon: '📧',
     category: 'basic',
     defaultProps: {
       id: '',
@@ -63,6 +66,7 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
   {
     type: 'number',
     label: 'Number',
+    icon: '🔢',
     category: 'basic',
     defaultProps: {
       id: '',
@@ -76,6 +80,7 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
     type: 'boolean',
     widget: 'checkbox',
     label: 'Checkbox',
+    icon: '✅',
     category: 'basic',
     defaultProps: {
       id: '',
@@ -88,13 +93,14 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
     type: 'string',
     widget: 'select',
     label: 'Dropdown',
+    icon: '📋',
     category: 'basic',
     defaultProps: {
       id: '',
       type: 'string',
       title: 'Select',
       validation: {
-        enum: [],
+        enum: ['Option 1', 'Option 2', 'Option 3'],
       },
     },
     supportsConditional: true,
@@ -103,13 +109,14 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
     type: 'string',
     widget: 'radio',
     label: 'Radio Group',
+    icon: '🔘',
     category: 'basic',
     defaultProps: {
       id: '',
       type: 'string',
       title: 'Radio Group',
       validation: {
-        enum: [],
+        enum: ['Option 1', 'Option 2', 'Option 3'],
       },
       uiOptions: {
         'ui:widget': 'radio',
@@ -121,6 +128,7 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
     type: 'string',
     widget: 'date',
     label: 'Date Picker',
+    icon: '📅',
     category: 'basic',
     defaultProps: {
       id: '',
@@ -135,6 +143,7 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
   {
     type: 'array',
     label: 'Array Field',
+    icon: '📑',
     category: 'advanced',
     defaultProps: {
       id: '',
@@ -147,6 +156,7 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
   {
     type: 'object',
     label: 'Object Field',
+    icon: '📦',
     category: 'advanced',
     defaultProps: {
       id: '',
@@ -154,5 +164,22 @@ export const DEFAULT_COMPONENTS: ComponentMetadata[] = [
       title: 'Object',
     },
     supportsConditional: true,
+  },
+  {
+    type: 'null',
+    label: 'Text Section',
+    icon: '💬',
+    category: 'layout',
+    defaultProps: {
+      id: '',
+      type: 'null',
+      title: '',
+      description: 'Add descriptive text here to guide users through your form.',
+      uiOptions: {
+        'ui:widget': 'hidden',
+        'ui:title': ' ',
+      },
+    },
+    supportsConditional: false,
   },
 ];

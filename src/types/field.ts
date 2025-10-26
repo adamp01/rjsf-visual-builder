@@ -56,6 +56,7 @@ export interface Condition {
 export interface FormField {
   id: string;
   type: FieldType;
+  widget?: WidgetType;
   title: string;
   description?: string;
   required?: boolean;

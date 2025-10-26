@@ -3,21 +3,28 @@ import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 import dts from 'vite-plugin-dts';
 
-export default defineConfig({
-  plugins: [
-    react(),
-    dts({
-      insertTypesEntry: true,
-      include: ['src'],
-      exclude: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
-    }),
-  ],
-  resolve: {
-    alias: {
-      '@rjsf-builder': resolve(__dirname, './src'),
+export default defineConfig(({ command }) => {
+  const isServe = command === 'serve';
+
+  return {
+    plugins: [
+      react(),
+      !isServe &&
+        dts({
+          insertTypesEntry: true,
+          include: ['src'],
+          exclude: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+        }),
+    ].filter(Boolean),
+    resolve: {
+      alias: {
+        '@rjsf-builder': resolve(__dirname, './src'),
+      },
     },
-  },
-  build: {
+    root: isServe ? 'dev' : undefined,
+    build: isServe
+      ? undefined
+      : {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'RJSFBuilder',
@@ -47,4 +54,5 @@ export default defineConfig({
     sourcemap: true,
     cssCodeSplit: false,
   },
+  };
 });

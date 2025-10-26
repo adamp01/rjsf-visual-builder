@@ -30,7 +30,7 @@ pnpm add @rjsf-builder/core @rjsf/core @rjsf/utils @rjsf/validator-ajv8
 ```tsx
 import React from 'react';
 import { RJSFBuilder } from '@rjsf-builder/core';
-import '@rjsf-builder/core/styles.css';
+import '@rjsf-builder/core/dist/style.css'; // Import the bundled styles
 
 function App() {
   const handleSchemaChange = (schema, uiSchema) => {
