@@ -1,11 +1,11 @@
 import { useBuilderStore } from '@rjsf-builder/store/builder-store';
+import './ConfigPanel.css';
 import { BasicProperties } from './sections/BasicProperties';
 import { DisplayOptions } from './sections/DisplayOptions';
-import { StringValidation } from './sections/validation/StringValidation';
-import { NumberValidation } from './sections/validation/NumberValidation';
-import { ArrayValidation } from './sections/validation/ArrayValidation';
 import { EnumEditor } from './sections/EnumEditor';
-import './ConfigPanel.css';
+import { ArrayValidation } from './sections/validation/ArrayValidation';
+import { NumberValidation } from './sections/validation/NumberValidation';
+import { StringValidation } from './sections/validation/StringValidation';
 
 export function ConfigPanel() {
   const { selectedFieldId, selectField, fields } = useBuilderStore();

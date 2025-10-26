@@ -1,7 +1,7 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { FormField } from '@rjsf-builder/types';
 import { useBuilderStore } from '@rjsf-builder/store/builder-store';
+import type { FormField } from '@rjsf-builder/types';
 
 interface SortableFieldProps {
   field: FormField;

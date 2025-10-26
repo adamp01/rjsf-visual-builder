@@ -1,4 +1,4 @@
-import type { FieldType, WidgetType, FormField } from './field';
+import type { FieldType, FormField, WidgetType } from './field';
 
 export interface ComponentMetadata {
   type: FieldType;

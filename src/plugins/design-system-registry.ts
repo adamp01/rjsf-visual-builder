@@ -1,5 +1,5 @@
+import type { RegistryFieldsType, RegistryWidgetsType, TemplatesType } from '@rjsf/utils';
 import type { DesignSystemConfig } from '@rjsf-builder/types/design-system';
-import type { RegistryWidgetsType, RegistryFieldsType, TemplatesType } from '@rjsf/utils';
 
 export class DesignSystemRegistry {
   private config: DesignSystemConfig;

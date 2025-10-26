@@ -1,5 +1,5 @@
-import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
+import { create } from 'zustand';
 import type { FormField, RJSFSchema, UiSchema } from '@rjsf-builder/types';
 import { generateJSONSchema, generateUISchema } from '@rjsf-builder/utils/schema-generator';
 

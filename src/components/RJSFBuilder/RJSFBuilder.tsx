@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import type { RJSFBuilderProps } from '@rjsf-builder/types';
-import { useBuilderStore } from '@rjsf-builder/store/builder-store';
-import { parseSchemaToFields } from '@rjsf-builder/utils/schema-generator';
 import { ComponentPalette } from '@rjsf-builder/components/ComponentPalette/ComponentPalette';
-import { FormCanvas } from '@rjsf-builder/components/FormCanvas/FormCanvas';
 import { ConfigPanel } from '@rjsf-builder/components/ConfigPanel/ConfigPanel';
 import { SchemaOutput } from '@rjsf-builder/components/ConfigPanel/SchemaOutput';
+import { FormCanvas } from '@rjsf-builder/components/FormCanvas/FormCanvas';
+import { useBuilderStore } from '@rjsf-builder/store/builder-store';
+import type { RJSFBuilderProps } from '@rjsf-builder/types';
+import { parseSchemaToFields } from '@rjsf-builder/utils/schema-generator';
 import { DndContext } from './DndContext';
 import './RJSFBuilder.css';
 

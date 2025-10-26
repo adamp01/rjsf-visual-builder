@@ -1,7 +1,7 @@
 import React from 'react';
-import { RJSFBuilder } from '@rjsf-builder/core';
-import type { RJSFSchema, UiSchema, DesignSystemConfig } from '@rjsf-builder/core';
 import type { WidgetProps } from '@rjsf/utils';
+import { RJSFBuilder } from '@rjsf-builder/core';
+import type { DesignSystemConfig, RJSFSchema, UiSchema } from '@rjsf-builder/core';
 
 // Example custom widget using a design system
 function CustomTextWidget(props: WidgetProps) {

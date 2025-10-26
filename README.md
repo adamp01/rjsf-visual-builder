@@ -30,7 +30,9 @@ pnpm add @rjsf-builder/core @rjsf/core @rjsf/utils @rjsf/validator-ajv8
 ```tsx
 import React from 'react';
 import { RJSFBuilder } from '@rjsf-builder/core';
-import '@rjsf-builder/core/dist/style.css'; // Import the bundled styles
+import '@rjsf-builder/core/dist/style.css';
+
+// Import the bundled styles
 
 function App() {
   const handleSchemaChange = (schema, uiSchema) => {
@@ -55,7 +57,7 @@ Integrate your design system components with the builder to see real-time previe
 
 ```tsx
 import { RJSFBuilder } from '@rjsf-builder/core';
-import { MyTextInput, MySelect, MyFieldTemplate } from './my-design-system';
+import { MyFieldTemplate, MySelect, MyTextInput } from './my-design-system';
 
 const designSystem = {
   widgets: {

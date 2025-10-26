@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   DndContext as DndKitContext,
   DragEndEvent,
@@ -7,10 +8,9 @@ import {
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
-import { useState } from 'react';
 import { useBuilderStore } from '@rjsf-builder/store/builder-store';
-import { generateFieldId } from '@rjsf-builder/utils/id-generator';
 import type { ComponentMetadata, FormField } from '@rjsf-builder/types';
+import { generateFieldId } from '@rjsf-builder/utils/id-generator';
 
 interface DndContextProps {
   children: React.ReactNode;

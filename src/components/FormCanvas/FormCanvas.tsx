@@ -1,13 +1,13 @@
 import { useState } from 'react';
+import Form from '@rjsf/core';
+import type { RegistryFieldsType, RegistryWidgetsType } from '@rjsf/utils';
+import validator from '@rjsf/validator-ajv8';
 import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import Form from '@rjsf/core';
-import validator from '@rjsf/validator-ajv8';
-import type { RegistryWidgetsType, RegistryFieldsType } from '@rjsf/utils';
 import { useBuilderStore } from '@rjsf-builder/store/builder-store';
 import type { DesignSystemConfig } from '@rjsf-builder/types';
-import { SortableField } from './SortableField';
 import './FormCanvas.css';
+import { SortableField } from './SortableField';
 
 interface FormCanvasProps {
   designSystem?: DesignSystemConfig;
